@@ -4,7 +4,7 @@ This is a [Next.js](https://nextjs.org) project for managing digital healthcare 
 
 ## Tech Stack
 - **Framework**: Next.js 16
-- **Database**: Prisma + SQLite
+- **Database**: Prisma + PostgreSQL (Production) / SQLite (Development)
 - **Auth**: NextAuth.js
 - **Contract Testing**: Specmatic
 
@@ -36,7 +36,7 @@ This is a [Next.js](https://nextjs.org) project for managing digital healthcare 
     ```bash
     npm run dev
     ```
-2. Open [http://localhost:3000](http://localhost:3000) in your browser.
+2. Open [http://localhost:3000](http://localhost:3001) in your browser.
 
 ### Health Check
 Check the service health at: [http://localhost:3000/api/insurance/health](http://localhost:3000/api/insurance/health)
@@ -116,5 +116,32 @@ The OpenAPI spec is located at `specs/insurance-openapi.yaml` and includes:
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+### Production Deployment with Vercel + Neon PostgreSQL
+
+#### 1. Set up Neon PostgreSQL Database
+1. Create an account at [neon.tech](https://neon.tech)
+2. Create a new PostgreSQL project
+3. Copy the connection string (DATABASE_URL)
+
+#### 2. Configure Environment Variables
+1. Copy `.env.example` to `.env` locally for development
+2. In Vercel, add the following environment variables:
+   - `DATABASE_URL`: Your Neon PostgreSQL connection string
+   - `NEXTAUTH_SECRET`: Generate a random secret (use `openssl rand -base64 32`)
+   - `NEXTAUTH_URL`: Your Vercel deployment URL
+
+#### 3. Deploy to Vercel
+1. Push your code to GitHub
+2. Import the project in Vercel
+3. Vercel will automatically detect Next.js and deploy
+4. Add the environment variables in Vercel dashboard
+5. Redeploy after adding environment variables
+
+#### 4. Run Database Migrations
+After deployment, run Prisma migrations on your production database:
+```bash
+npx prisma db push
+```
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

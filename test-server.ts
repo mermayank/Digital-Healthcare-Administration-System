@@ -10,7 +10,7 @@ async function testServer() {
       "coverageAmount": 750000,
       "documentUrl": "/uploads/card2.jpg"
     };
-    const response = await fetch("http://localhost:3000/api/insurance/cards", {
+    const response = await fetch("http://localhost:3001/api/insurance/cards", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
