@@ -113,35 +113,73 @@ The OpenAPI spec is located at `specs/insurance-openapi.yaml` and includes:
 - [Prisma Documentation](https://www.prisma.io/docs)
 - [Specmatic Documentation](https://specmatic.io/documentation/)
 
-## Deploy on Vercel
+## Deployment
+
+### Option 1: Deploy on Vercel (Recommended)
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-### Production Deployment with Vercel + Neon PostgreSQL
+#### Production Deployment with Vercel + Neon PostgreSQL
 
-#### 1. Set up Neon PostgreSQL Database
-1. Create an account at [neon.tech](https://neon.tech)
-2. Create a new PostgreSQL project
-3. Copy the connection string (DATABASE_URL)
+1. **Set up Neon PostgreSQL Database**
+   - Create an account at [neon.tech](https://neon.tech)
+   - Create a new PostgreSQL project
+   - Copy the connection string (DATABASE_URL)
 
-#### 2. Configure Environment Variables
-1. Copy `.env.example` to `.env` locally for development
-2. In Vercel, add the following environment variables:
-   - `DATABASE_URL`: Your Neon PostgreSQL connection string
-   - `NEXTAUTH_SECRET`: Generate a random secret (use `openssl rand -base64 32`)
-   - `NEXTAUTH_URL`: Your Vercel deployment URL
+2. **Configure Environment Variables**
+   - Copy `.env.example` to `.env` locally for development
+   - In Vercel, add the following environment variables:
+     - `DATABASE_URL`: Your Neon PostgreSQL connection string
+     - `NEXTAUTH_SECRET`: Generate a random secret (use `openssl rand -base64 32`)
+     - `NEXTAUTH_URL`: Your Vercel deployment URL
 
-#### 3. Deploy to Vercel
-1. Push your code to GitHub
-2. Import the project in Vercel
-3. Vercel will automatically detect Next.js and deploy
-4. Add the environment variables in Vercel dashboard
-5. Redeploy after adding environment variables
+3. **Deploy to Vercel**
+   - Push your code to GitHub
+   - Import the project in Vercel
+   - Vercel will automatically detect Next.js and deploy
+   - Add the environment variables in Vercel dashboard
+   - Redeploy after adding environment variables
 
-#### 4. Run Database Migrations
-After deployment, run Prisma migrations on your production database:
-```bash
-npx prisma db push
-```
+4. **Run Database Migrations**
+   After deployment, run Prisma migrations on your production database:
+   ```bash
+   npx prisma db push
+   ```
+
+### Option 2: Deploy on Render
+
+Render is another great option for deploying Next.js applications with built-in PostgreSQL support.
+
+#### Production Deployment with Render
+
+1. **Set up Render PostgreSQL Database**
+   - Create an account at [render.com](https://render.com)
+   - Create a new PostgreSQL database
+   - Copy the internal database URL (DATABASE_URL)
+
+2. **Configure Environment Variables**
+   - Copy `.env.example` to `.env` locally for development
+   - In Render, add the following environment variables:
+     - `DATABASE_URL`: Your Render PostgreSQL internal URL
+     - `NEXTAUTH_SECRET`: Generate a random secret (use `openssl rand -base64 32`)
+     - `NEXTAUTH_URL`: Your Render deployment URL (e.g., `https://your-app.onrender.com`)
+
+3. **Deploy to Render**
+   - Push your code to GitHub
+   - Create a new Web Service in Render
+   - Connect your GitHub repository
+   - Render will auto-detect Next.js
+   - Configure build settings:
+     - **Build Command**: `npm run build`
+     - **Start Command**: `npm start`
+   - Add environment variables
+   - Deploy
+
+4. **Run Database Migrations**
+   After deployment, run Prisma migrations:
+   ```bash
+   npx prisma db push
+   ```
+   You can run this in Render's shell or locally with the production DATABASE_URL.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
