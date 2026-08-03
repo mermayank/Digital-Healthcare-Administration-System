@@ -115,7 +115,7 @@ The OpenAPI spec is located at `specs/insurance-openapi.yaml` and includes:
 
 ## Deployment
 
-### Option 1: Deploy on Vercel (Recommended)
+### Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
@@ -145,41 +145,5 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
    ```bash
    npx prisma db push
    ```
-
-### Option 2: Deploy on Render
-
-Render is another great option for deploying Next.js applications with built-in PostgreSQL support.
-
-#### Production Deployment with Render
-
-1. **Set up Render PostgreSQL Database**
-   - Create an account at [render.com](https://render.com)
-   - Create a new PostgreSQL database
-   - Copy the internal database URL (DATABASE_URL)
-
-2. **Configure Environment Variables**
-   - Copy `.env.example` to `.env` locally for development
-   - In Render, add the following environment variables:
-     - `DATABASE_URL`: Your Render PostgreSQL internal URL
-     - `NEXTAUTH_SECRET`: Generate a random secret (use `openssl rand -base64 32`)
-     - `NEXTAUTH_URL`: Your Render deployment URL (e.g., `https://your-app.onrender.com`)
-
-3. **Deploy to Render**
-   - Push your code to GitHub
-   - Create a new Web Service in Render
-   - Connect your GitHub repository
-   - Render will auto-detect Next.js
-   - Configure build settings:
-     - **Build Command**: `npm run build`
-     - **Start Command**: `npm start`
-   - Add environment variables
-   - Deploy
-
-4. **Run Database Migrations**
-   After deployment, run Prisma migrations:
-   ```bash
-   npx prisma db push
-   ```
-   You can run this in Render's shell or locally with the production DATABASE_URL.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
